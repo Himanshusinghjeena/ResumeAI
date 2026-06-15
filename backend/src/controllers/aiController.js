@@ -6,6 +6,7 @@ const {
   generateCoverLetter,
   comprehensiveAnalysis,
 } = require("../../services/geminiService");
+const { getFriendlyErrorMessage } = require("../utils/errorMessages");
 
 const getAIFeedback = async (req, res) => {
   try {
@@ -25,9 +26,10 @@ const getAIFeedback = async (req, res) => {
       feedback,
     });
   } catch (error) {
+    console.error("[AI] getAIFeedback error:", error.message);
     res.status(500).json({
       success: false,
-      message: error.message,
+      message: getFriendlyErrorMessage(error, "AI feedback generation failed. Please try again."),
     });
   }
 };
@@ -57,14 +59,10 @@ const rewriteResumeSection = async (
       rewrittenText,
     });
   } catch (error) {
-    console.error(
-      "REWRITE ERROR:",
-      error
-    );
-
+    console.error("[AI] rewrite error:", error.message);
     res.status(500).json({
       success: false,
-      message: error.message,
+      message: getFriendlyErrorMessage(error, "AI rewrite failed. Please try again."),
     });
   }
 };
@@ -93,14 +91,10 @@ const reviewResumeSection = async (
       review,
     });
   } catch (error) {
-    console.error(
-      "REVIEW ERROR:",
-      error
-    );
-
+    console.error("[AI] review error:", error.message);
     res.status(500).json({
       success: false,
-      message: error.message,
+      message: getFriendlyErrorMessage(error, "AI review failed. Please try again."),
     });
   }
 };
@@ -127,10 +121,10 @@ const getInterviewQuestions = async (req, res) => {
       questions,
     });
   } catch (error) {
-    console.error("INTERVIEW QUESTIONS ERROR:", error);
+    console.error("[AI] interview questions error:", error.message);
     res.status(500).json({
       success: false,
-      message: error.message,
+      message: getFriendlyErrorMessage(error, "Failed to generate interview questions. Please try again."),
     });
   }
 };
@@ -158,10 +152,10 @@ const getCoverLetter = async (req, res) => {
       coverLetter,
     });
   } catch (error) {
-    console.error("COVER LETTER ERROR:", error);
+    console.error("[AI] cover letter error:", error.message);
     res.status(500).json({
       success: false,
-      message: error.message,
+      message: getFriendlyErrorMessage(error, "Failed to generate cover letter. Please try again."),
     });
   }
 };
@@ -206,7 +200,7 @@ const analyzeResume = async (req, res) => {
     console.error("[AI] analyzeResume error:", error.message);
     res.status(500).json({
       success: false,
-      message: error.message || "AI analysis failed. Please try again.",
+      message: getFriendlyErrorMessage(error, "AI analysis failed. Please try again."),
     });
   }
 };

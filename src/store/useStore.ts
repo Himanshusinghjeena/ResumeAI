@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { saveAnalysis, deleteResume, getMyResumes } from "../services/resumeService";
+import { saveAnalysis, deleteResume, getMyResumes, getResumeById } from "../services/resumeService";
 import {
   registerUser,
   loginUser,
@@ -169,6 +169,7 @@ interface AppState {
   currentJobDescription: string;
   currentAnalysis: AnalysisResult | null;
   isAnalyzing: boolean;
+  isRefreshing: boolean;
 
   // History
   analysisHistory: AnalysisResult[];
@@ -184,7 +185,8 @@ interface AppState {
   addToHistory: (analysis: AnalysisResult) => Promise<void>;
   deleteFromHistory: (id: string) => void;
   setHistoryCount: (count: number) => void;
-  loadAnalysis: (id: string) => void;
+  loadAnalysis: (id: string) => Promise<void>;
+  updateHistoryItem: (id: string, updates: Partial<AnalysisResult>) => void;
   clearCurrent: () => void;
 
   // Sidebar (mobile)
@@ -303,6 +305,7 @@ const useStore = create<AppState>()(
       currentJobDescription: "",
       currentAnalysis: null,
       isAnalyzing: false,
+      isRefreshing: false,
 
       // History
       analysisHistory: [],
@@ -346,14 +349,52 @@ const useStore = create<AppState>()(
           historyCount: Math.max(0, state.historyCount - 1),
         }));
       },
-      loadAnalysis: (id) => {
-        const analysis = get().analysisHistory.find((a) => a.id === id);
-        if (analysis) {
+      loadAnalysis: async (id) => {
+        // First set from local history for instant display, atomically with isRefreshing
+        const local = get().analysisHistory.find((a) => a.id === id);
+        if (local) {
           set({
-            currentAnalysis: analysis, currentResumeText: analysis.resumeText,
-            currentJobDescription: analysis.jobDescription, currentParsedResume: analysis.parsedResume,
+            currentAnalysis: local, currentResumeText: local.resumeText,
+            currentJobDescription: local.jobDescription, currentParsedResume: local.parsedResume,
+            isRefreshing: true,
           });
+        } else {
+          set({ isRefreshing: true });
         }
+        try {
+          const response = await getResumeById(id);
+          if (response?.data) {
+            const backend = response.data;
+            // Merge: prefer backend values, but fall back to local for fields
+            // that may not have been saved yet (e.g. interviewQuestions, coverLetter)
+            const full = {
+              ...backend,
+              id: backend._id || backend.id || id,
+              date: backend.date || backend.createdAt || local?.date || new Date().toISOString(),
+              interviewQuestions: backend.interviewQuestions || local?.interviewQuestions || undefined,
+              coverLetter: backend.coverLetter || local?.coverLetter || undefined,
+            };
+            set({
+              currentAnalysis: full, currentResumeText: full.resumeText,
+              currentJobDescription: full.jobDescription, currentParsedResume: full.parsedResume,
+            });
+            // Also update the history item in-place
+            set((state) => ({
+              analysisHistory: state.analysisHistory.map(a => a.id === id ? { ...a, ...full } : a),
+            }));
+          }
+        } catch {
+          // Backend fetch failed — local data already set above
+        } finally {
+          set({ isRefreshing: false });
+        }
+      },
+      updateHistoryItem: (id, updates) => {
+        set((state) => ({
+          analysisHistory: state.analysisHistory.map(a =>
+            a.id === id ? { ...a, ...updates } : a
+          ),
+        }));
       },
       clearCurrent: () =>
         set({ currentResumeFile: null, currentResumeText: "", currentParsedResume: null, currentJobDescription: "", currentAnalysis: null }),

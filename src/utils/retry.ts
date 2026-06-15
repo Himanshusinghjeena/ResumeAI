@@ -1,4 +1,5 @@
 import { toast } from "@/components/ui/Toast";
+import { getFriendlyErrorMessage } from "@/utils/errorMessages";
 
 interface RetryOptions {
   /** Maximum number of retry attempts (default: 2, so 3 total attempts) */
@@ -36,24 +37,6 @@ function isRetryable(error: unknown): boolean {
   }
 
   return false;
-}
-
-/**
- * Get a user-friendly message from an error for retry toast notifications.
- */
-function getErrorMessage(error: unknown): string {
-  if (!error || typeof error !== "object") return "Unknown error";
-
-  const err = error as Record<string, unknown>;    // Axios-style: error.response.data.message
-    if (err.response && typeof err.response === "object") {
-      const data = (err.response as Record<string, unknown>).data;
-      if (data && typeof data === "object" && (data as Record<string, unknown>).message) {
-        return String((data as Record<string, unknown>).message || "Server error");
-      }
-    }
-
-  if (typeof err.message === "string") return err.message;
-  return "Unknown error";
 }
 
 /**
@@ -98,11 +81,11 @@ export async function retryWithBackoff<T>(
       const delay = exponentialDelay + jitter;
 
       const retryNumber = attempt + 1;
-      const errorMessage = getErrorMessage(error);
+      const friendlyReason = getFriendlyErrorMessage(error, "Temporary error");
 
       if (showToast) {
         toast.info(
-          `${label} failed (${errorMessage}). Retrying in ${Math.round(delay / 1000)}s... (${retryNumber}/${maxRetries})`,
+          `${label} failed — ${friendlyReason}. Retrying in ${Math.round(delay / 1000)}s... (${retryNumber}/${maxRetries})`,
           Math.min(delay, 4000),
         );
       }

@@ -32,6 +32,7 @@ import { getInterviewQuestions, getCoverLetter } from "../services/aiService";
 import { updateResume } from "../services/resumeService";
 import { generateAnalysisPDF } from "../utils/pdfGenerator";
 import { toast } from "@/components/ui/Toast";
+import { getFriendlyErrorMessage } from "@/utils/errorMessages";
 import { ScoreRing } from "@/components/ui/ScoreRing";
 import { HamburgerButton } from "@/components/ui/HamburgerButton";
 import { ResultsPageSkeleton } from "@/components/ui/ResultsPageSkeleton";
@@ -428,13 +429,14 @@ function InterviewQuestionsTab({
 // ── Main ─────────────────────────────────────────────────────
 export default function ResultsPage() {
   const navigate = useNavigate();
-  const { currentAnalysis, historyCount, setSidebarOpen } = useStore();
+  const { currentAnalysis, historyCount, setSidebarOpen, isRefreshing } = useStore();
   const [activeTab, setActiveTab] = useState<TabType>("overview");
   const [expandedSuggestion, setExpandedSuggestion] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(() => useStore.persist.hasHydrated());
   const printRef = useRef<HTMLDivElement>(null);
 
   const setCurrentAnalysis = useStore((s) => s.setCurrentAnalysis);
+  const updateHistoryItem = useStore((s) => s.updateHistoryItem);
 
   // Lifted state for Interview Questions & Cover Letter
   const [interviewQuestions, setInterviewQuestions] = useState<string | null>(null);
@@ -452,14 +454,16 @@ export default function ResultsPage() {
       // Persist to store
       const updated = { ...currentAnalysis, interviewQuestions: questions };
       setCurrentAnalysis(updated);
+      // Also update the matching history item so it persists across sessions
+      updateHistoryItem(currentAnalysis.id, { interviewQuestions: questions });
       // Persist to DB if we have a backend id
       if (currentAnalysis.id && currentAnalysis.id.length > 10) {
         updateResume(currentAnalysis.id, { interviewQuestions: questions }).catch(() => {
           toast.warning("Couldn't save interview questions to the server. They'll still be available in this session.");
         });
       }
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || "Failed to generate questions.");
+    } catch (err: unknown) {
+      toast.error(getFriendlyErrorMessage(err, "Failed to generate questions. Please try again."));
     }
     setInterviewLoading(false);
   }, [currentAnalysis, setCurrentAnalysis]);
@@ -474,14 +478,16 @@ export default function ResultsPage() {
       // Persist to store
       const updated = { ...currentAnalysis, coverLetter: letter };
       setCurrentAnalysis(updated);
+      // Also update the matching history item so it persists across sessions
+      updateHistoryItem(currentAnalysis.id, { coverLetter: letter });
       // Persist to DB if we have a backend id
       if (currentAnalysis.id && currentAnalysis.id.length > 10) {
         updateResume(currentAnalysis.id, { coverLetter: letter }).catch(() => {
           toast.warning("Couldn't save cover letter to the server. It'll still be available in this session.");
         });
       }
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || "Failed to generate cover letter.");
+    } catch (err: unknown) {
+      toast.error(getFriendlyErrorMessage(err, "Failed to generate cover letter. Please try again."));
     }
     setCoverLetterLoading(false);
   }, [currentAnalysis, setCurrentAnalysis]);
@@ -516,11 +522,11 @@ export default function ResultsPage() {
     }
   }, [activeTab]);
 
-  // Show skeleton while Zustand persist hydrates, then empty state if no data
-  if (!currentAnalysis) {
+  // Show skeleton while Zustand persist hydrates or while loadAnalysis fetches fresh backend data
+  if (!currentAnalysis || isRefreshing) {
     return (
       <AppLayout historyCount={historyCount}>
-        {!hydrated ? <ResultsPageSkeleton /> : (
+        {!hydrated || isRefreshing ? <ResultsPageSkeleton /> : (
           <div className="flex items-center justify-center min-h-[80vh]">
             <div className="text-center animate-fadeIn">
               <div className="w-16 h-16 bg-white/[0.04] rounded-2xl flex items-center justify-center mx-auto mb-4 border border-white/[0.07]">

@@ -1,4 +1,5 @@
 const { GoogleGenAI } = require("@google/genai");
+const { getFriendlyErrorMessage } = require("../utils/errorMessages");
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -321,7 +322,7 @@ ${resumeText}`;
     res.json({ success: true, data: parsed });
   } catch (error) {
     console.error("[Parser] parseResume error:", error.message);
-    res.status(500).json({ success: false, message: error.message || "Failed to parse resume." });
+    res.status(500).json({ success: false, message: getFriendlyErrorMessage(error, "Failed to parse resume. Please try again.") });
   }
 };
 

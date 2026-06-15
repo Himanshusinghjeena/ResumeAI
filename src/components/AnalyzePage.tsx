@@ -29,6 +29,7 @@ import { extractText } from "../utils/resumeParser";
 import { aiParseResume } from "@/services/aiParserService";
 import { getAIFeedback, aiAnalyzeResume } from "../services/aiService";
 import { toast } from "@/components/ui/Toast";
+import { getFriendlyErrorMessage } from "@/utils/errorMessages";
 import AppLayout from "./layout/AppLayout";
 import { useSeo } from "@/utils/seo";
 import { useFormValidation } from "@/hooks/useFormValidation";
@@ -260,10 +261,7 @@ export default function AnalyzePage() {
       setJobTitle('');
       setCompany('');      } catch (err: unknown) {
         console.error(err);
-        const axiosMsg = err && typeof err === 'object' && 'response' in err
-          ? (err as { response?: { data?: { message?: string } } }).response?.data?.message
-          : undefined;
-        toast.error(axiosMsg || (err instanceof Error ? err.message : 'Failed to analyze resume.'));
+        toast.error(getFriendlyErrorMessage(err, 'Failed to analyze resume. Please try again.'));
     } finally {
       setIsAnalyzing(false);
     }

@@ -27,6 +27,7 @@ import {
   rewriteSection,
 } from "@/services/aiService";
 import { toast } from "@/components/ui/Toast";
+import { getFriendlyErrorMessage } from "@/utils/errorMessages";
 import AppLayout from "./layout/AppLayout";
 
 // ── Helpers ────────────────────────────────────────────────
@@ -315,7 +316,7 @@ export default function ResumeEditor() {
       setRewriteText(res.rewrittenText);
       setRewriteSectionId(section.id);
       setRewriteModal(true);
-    } catch { toast.error("AI rewrite failed. Please try again."); }
+    } catch (err: unknown) { toast.error(getFriendlyErrorMessage(err, "AI rewrite failed. Please try again.")); }
     finally { setIsRewriting(false); }
   };
 
@@ -325,7 +326,7 @@ export default function ResumeEditor() {
       const res = await reviewSection(section.title, getSectionDisplayContent(section), currentJobDescription);
       setReviewText(res.review);
       setReviewModal(true);
-    } catch { toast.error("AI review failed. Please try again."); }
+    } catch (err: unknown) { toast.error(getFriendlyErrorMessage(err, "AI review failed. Please try again.")); }
     finally { setIsReviewing(false); }
   };
 
