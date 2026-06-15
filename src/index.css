@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/* ============================================================
+   THEME TOKENS
+   ============================================================ */
+@theme {
+  --color-primary-50:  #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+  --color-primary-950: #1e1b4b;
+
+  --color-accent-50:  #f0fdf4;
+  --color-accent-100: #dcfce7;
+  --color-accent-200: #bbf7d0;
+  --color-accent-300: #86efac;
+  --color-accent-400: #4ade80;
+  --color-accent-500: #22c55e;
+  --color-accent-600: #16a34a;
+
+  --color-danger-50:  #fef2f2;
+  --color-danger-100: #fee2e2;
+  --color-danger-200: #fecaca;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+
+  --color-warning-50:  #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    font-size: 16px;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    font-weight: 400;
+    color: #f8fafc;
+    background: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-variant-numeric: tabular-nums;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(99, 102, 241, 0.3) transparent;
+  }
+  ::-webkit-scrollbar       { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.3); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.5); }
+}
+
+/* ============================================================
+   TYPOGRAPHY CLASSES
+   ============================================================ */
+
+/* Display (Plus Jakarta Sans) */
+.text-display-xl { font-family: var(--font-display); font-size: 4.5rem;   font-weight: 800; line-height: 1.1;  letter-spacing: -0.03em; }
+.text-display-lg { font-family: var(--font-display); font-size: 3.75rem;  font-weight: 800; line-height: 1.1;  letter-spacing: -0.03em; }
+.text-display-md { font-family: var(--font-display); font-size: 3rem;     font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.text-display-sm { font-family: var(--font-display); font-size: 2.25rem;  font-weight: 700; line-height: 1.2;  letter-spacing: -0.02em; }
+
+/* Headings */
+.text-heading-xl { font-family: var(--font-display); font-size: 1.875rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+.text-heading-lg { font-family: var(--font-display); font-size: 1.5rem;   font-weight: 700; line-height: 1.3; }
+.text-heading-md { font-family: var(--font-display); font-size: 1.25rem;  font-weight: 600; line-height: 1.35; }
+.text-heading-sm { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+
+/* Body */
+.text-body-lg { font-size: 1.125rem; line-height: 1.75; }
+.text-body-md { font-size: 0.9375rem; line-height: 1.6; }
+.text-body-sm { font-size: 0.8125rem; line-height: 1.6; }
+.text-body-xs { font-size: 0.75rem;   line-height: 1.6; }
+
+/* Labels */
+.text-label-lg { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; }
+.text-label-md { font-size: 0.75rem;   font-weight: 500; letter-spacing: 0.02em; }
+.text-label-xs { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Score numbers */
+.text-score-xl { font-family: var(--font-display); font-size: 3rem;    font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.text-score-lg { font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.text-score-md { font-family: var(--font-display); font-size: 1.5rem;  font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* ============================================================
+   GRADIENT TEXT
+   ============================================================ */
+.gradient-text {
+  background: linear-gradient(135deg, #818cf8 0%, #a78bfa 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.gradient-text-green {
+  background: linear-gradient(135deg, #4ade80 0%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn      { from { opacity: 0; transform: translateY(8px); }  to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp    { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn     { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideUp     { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse-ring  { 0% { transform: scale(0.85); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes score-fill  { from { stroke-dashoffset: 283; } }
+@keyframes shimmer     { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+@keyframes float       { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+@keyframes pulse-soft  { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+@keyframes breathe     { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes ripple      { 0% { transform: scale(0); opacity: 0.6; } 100% { transform: scale(4); opacity: 0; } }
+@keyframes glow-pulse  { 0%, 100% { box-shadow: 0 0 20px rgba(99,102,241,0.15); } 50% { box-shadow: 0 0 40px rgba(99,102,241,0.3); } }
+@keyframes border-glow { 0%, 100% { border-color: rgba(99,102,241,0.2); } 50% { border-color: rgba(99,102,241,0.5); } }
+@keyframes spin-slow   { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes shake        { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); } 20%, 40%, 60%, 80% { transform: translateX(4px); } }
+
+.animate-fadeIn      { animation: fadeIn  0.45s ease-out forwards; }
+.animate-fadeInUp    { animation: fadeInUp 0.5s ease-out forwards; }
+.animate-slideIn     { animation: slideIn 0.35s ease-out forwards; }
+.animate-slideUp     { animation: slideUp 0.4s  ease-out forwards; }
+.animate-pulse-ring  { animation: pulse-ring 1.5s ease-out infinite; }
+.animate-score-fill  { animation: score-fill 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.animate-float      { animation: float 8s ease-in-out infinite; }
+.animate-pulse-soft { animation: pulse-soft 2.5s ease-in-out infinite; }
+.animate-breathe   { animation: breathe 3s ease-in-out infinite; }
+.animate-glow-pulse { animation: glow-pulse 2s ease-in-out infinite; }
+.animate-spin-slow  { animation: spin-slow 3s linear infinite; }
+.animate-shake      { animation: shake 0.5s ease-in-out; }
+@keyframes submit-glow { 0%, 100% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.15), 0 4px 20px rgba(99,102,241,0.25); } 50% { box-shadow: 0 0 25px rgba(239, 68, 68, 0.3), 0 4px 20px rgba(99,102,241,0.25); } }
+.animate-submit-glow { animation: submit-glow 2s ease-in-out infinite; }
+
+.stagger-children > * { opacity: 0; animation: fadeIn 0.45s ease-out forwards; }
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.30s; }
+
+/* ============================================================
+   FOCUS VISIBLE
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.8);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-float,
+  .animate-pulse-ring,
+  .animate-pulse-soft,
+  .animate-breathe,
+  .animate-glow-pulse,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   GLOW EFFECTS
+   ============================================================ */
+.glow-primary {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+}
+.glow-primary-lg {
+  box-shadow: 0 0 40px rgba(99, 102, 241, 0.2);
+}
+.glow-accent {
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.15);
+}
+
+/* ============================================================
+   SKELETON LOADER
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* ============================================================
+   GLASS CARD
+   ============================================================ */
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================================
+   RESUME EDITOR
+   ============================================================ */
+.resume-editor [contenteditable] { outline: none; transition: background 0.15s ease; }
+.resume-editor [contenteditable]:focus { background: rgba(99, 102, 241, 0.06); border-radius: 4px; }
+.resume-editor h1 { font-family: var(--font-display); font-size: 1.5rem;   font-weight: 700; letter-spacing: -0.02em; }
+.resume-editor h2 { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; }
+.resume-editor h3 { font-family: var(--font-display); font-size: 1rem;     font-weight: 600; }
+
+/* ============================================================
+   TOOLTIP
+   ============================================================ */
+.tooltip-hint { position: relative; }
+.tooltip-hint::after {
+  content: attr(data-hint);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e1b4b;
+  color: #e0e7ff;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 50;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+.tooltip-hint:hover::after { opacity: 1; }

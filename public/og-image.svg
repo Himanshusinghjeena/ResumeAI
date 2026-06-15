@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="100%" style="stop-color:#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#818cf8"/>
+      <stop offset="50%" style="stop-color:#a78bfa"/>
+      <stop offset="100%" style="stop-color:#f472b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="60" y="60" width="1080" height="510" rx="24" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <circle cx="200" cy="315" r="120" fill="none" stroke="url(#accent)" stroke-width="8"/>
+  <circle cx="200" cy="315" r="120" fill="none" stroke="rgba(34,197,94,0.9)" stroke-width="8" stroke-linecap="round" stroke-dasharray="754" stroke-dashoffset="151" transform="rotate(-90 200 315)"/>
+  <text x="200" y="310" text-anchor="middle" fill="white" font-size="48" font-weight="800" font-family="system-ui, sans-serif">87</text>
+  <text x="200" y="340" text-anchor="middle" fill="#4ade80" font-size="16" font-weight="600" font-family="system-ui, sans-serif">Excellent</text>
+  <text x="420" y="240" fill="white" font-size="56" font-weight="800" font-family="system-ui, sans-serif">ResumeAI</text>
+  <text x="420" y="300" fill="url(#accent)" font-size="40" font-weight="700" font-family="system-ui, sans-serif">ATS Score &amp; Resume Optimizer</text>
+  <text x="420" y="360" fill="rgba(255,255,255,0.6)" font-size="22" font-weight="400" font-family="system-ui, sans-serif">Get your resume past ATS filters with AI-powered analysis</text>
+  <rect x="420" y="400" width="200" height="48" rx="12" fill="#4f46e5"/>
+  <text x="520" y="430" text-anchor="middle" fill="white" font-size="16" font-weight="600" font-family="system-ui, sans-serif">Try Free →</text>
+</svg>
